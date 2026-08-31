@@ -253,10 +253,10 @@
                 
                 <div class="times-box animate-fadeInRight">
                     <h2>Opening Times</h2>
-                    <div id="live-status" class="live-status">
+                    <div id="live-status" class="live-status" hidden>
                         <!-- Dynamic status will be inserted here -->
                     </div>
-                    <p class="holiday-notice" role="status">
+                    <p class="holiday-notice" id="holiday-closure-notice" role="status">
                         We will be closed between <strong>01/09/26 – 10/09/26</strong>.<br>
                         We will be back open on <strong>11/09/26</strong>.
                     </p>
@@ -388,15 +388,30 @@
 
         const earlyCloseDates = ['2026-08-12', '2026-08-13', '2026-08-14'];
         const earlyCloseTime = 900; // 3pm
+        const holidayReopenDate = '2026-09-11';
 
         function updateLiveStatus() {
             const now = new Date();
+            const today = formatLocalDate(now);
+            const statusElement = document.getElementById('live-status');
+            const holidayNotice = document.getElementById('holiday-closure-notice');
+
+            // Hide the live open/closed message until the cafe reopens after holiday
+            if (today < holidayReopenDate) {
+                statusElement.innerHTML = '';
+                statusElement.hidden = true;
+                if (holidayNotice) holidayNotice.hidden = false;
+                return;
+            }
+
+            statusElement.hidden = false;
+            if (holidayNotice) holidayNotice.hidden = true;
+
             const currentDay = now.getDay(); // 0 = Sunday, 1 = Monday, etc.
             const currentHour = now.getHours();
             const currentMinute = now.getMinutes();
             const currentTime = currentHour * 60 + currentMinute; // Convert to minutes for easier comparison
             
-            const statusElement = document.getElementById('live-status');
             let statusText = '';
             let statusClass = '';
             
