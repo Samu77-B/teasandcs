@@ -15,6 +15,10 @@ body {
     padding: 0;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 /* Navigation Bar */
 .navbar {
     position: fixed;
